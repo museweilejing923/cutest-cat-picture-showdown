@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the cat entry image: square-crop the generated kitten photo.
+"""Build the cat entry image: square-crop the Ragdoll kitten photo.
 
-Reads the newest PNG under raw/, center-crops it to a square, scales it
-to at most 1024x1024 and writes entry.png beside this script. If the
-saved file is over the 1 MiB gate, it retries at smaller sizes until
-the file fits.
+Reads the Ragdoll raw PNG under raw/ (falling back to the newest PNG),
+center-crops it to a square, scales it to at most 1024x1024 and writes
+entry.png beside this script. If the saved file is over the 1 MiB gate,
+it retries at smaller sizes until the file fits.
 """
 
 import glob
@@ -23,12 +23,14 @@ SIZE_LADDER = (TARGET_EDGE, 896, 768, 640, 512)
 
 
 def newest_raw():
-    """Return the most recently modified raw PNG, or exit with an error."""
+    """Return the Ragdoll raw PNG (else the newest raw PNG), or exit."""
     candidates = glob.glob(RAW_GLOB)
     if not candidates:
         print("error: no raw PNG found under raw/", file=sys.stderr)
         raise SystemExit(1)
-    return max(candidates, key=os.path.getmtime)
+    ragdoll = [c for c in candidates if "ragdoll" in os.path.basename(c)]
+    pool = ragdoll or candidates
+    return max(pool, key=os.path.getmtime)
 
 
 def square_crop(image):

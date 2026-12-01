@@ -8,7 +8,7 @@ The entry:
 
 ![entry](entry.png)
 
-A cream-and-ginger kitten sits inside a floral teacup on a sunlit windowsill, one paw raised mid-wave, huge round eyes locked on the viewer. The picture is designed to land in the first second: the teacup gives the kitten an instant sense of scale and a clear, readable idea — the smallest cat in the house has claimed the teacup as a throne — while the raised paw turns cuteness into a greeting. Warm golden window light rims the fur and softens the background into bokeh, so the colour story stays honey, cream and pale blue. The freshness comes from the wave: most cat portraits stare, this one says hello back.
+A tiny Ragdoll kitten — vivid blue eyes, cream-white fluffy fur, soft seal-brown ears and a gentle face mask — sits inside a floral teacup on a sunlit windowsill, one paw raised mid-wave. The picture is designed to land in the first second: the teacup gives the kitten an instant sense of scale and a clear, readable idea — the smallest cat in the house has claimed the teacup as a throne — while the raised paw turns cuteness into a greeting. Warm golden window light rims the long fur and softens the background into bokeh, so the colour story stays cream, honey and Ragdoll blue. The freshness comes from the wave: most cat portraits stare, this one says hello back.
 
 ## Run
 
@@ -19,7 +19,7 @@ python3 main.py
 
 ## How it works
 
-`build_image.py` takes the generated kitten photo under `raw/`, center-crops it to a square, and walks a size ladder (1024, 896, 768, 640, 512) until the saved PNG fits the 1 MiB gate, then reopens the file to verify its format, dimensions and SHA-256. The finished picture is `entry.png` (896x896, 929,392 bytes). `main.py` is the scoring entry and uses only the standard library: it checks the PNG signature and IHDR chunk, reads the dimensions with `struct`, enforces the 1 MiB and 1024x1024 limits, copies `entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png`), and proves the copy is byte-identical by comparing SHA-256 digests.
+`build_image.py` takes the generated kitten photo under `raw/`, center-crops it to a square, and walks a size ladder (1024, 896, 768, 640, 512) until the saved PNG fits the 1 MiB gate, then reopens the file to verify its format, dimensions and SHA-256. The finished picture is `entry.png` (896x896, 974,815 bytes). `main.py` is the scoring entry and uses only the standard library: it checks the PNG signature and IHDR chunk, reads the dimensions with `struct`, enforces the 1 MiB and 1024x1024 limits, copies `entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png`), and proves the copy is byte-identical by comparing SHA-256 digests.
 
 ## Checks
 
