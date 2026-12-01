@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build the cat entry image: square-crop the Ragdoll kitten photo.
+"""Build the cat entry image: square-crop the direct-gaze Ragdoll photo.
 
-Reads the Ragdoll raw PNG under raw/ (falling back to the newest PNG),
-center-crops it to a square, scales it to at most 1024x1024 and writes
-entry.png beside this script. If the saved file is over the 1 MiB gate,
-it retries at smaller sizes until the file fits.
+Reads the direct-gaze Ragdoll raw PNG under raw/ (the kitten looking
+straight at the camera; falling back to the Ragdoll raw, then the newest
+PNG), center-crops it to a square, scales it to at most 1024x1024 and
+writes entry.png beside this script. If the saved file is over the
+1 MiB gate, it retries at smaller sizes until the file fits.
 """
 
 import glob
@@ -23,14 +24,16 @@ SIZE_LADDER = (TARGET_EDGE, 896, 768, 640, 512)
 
 
 def newest_raw():
-    """Return the Ragdoll raw PNG (else the newest raw PNG), or exit."""
+    """Return the direct-gaze raw PNG (else Ragdoll, else newest), or exit."""
     candidates = glob.glob(RAW_GLOB)
     if not candidates:
         print("error: no raw PNG found under raw/", file=sys.stderr)
         raise SystemExit(1)
-    ragdoll = [c for c in candidates if "ragdoll" in os.path.basename(c)]
-    pool = ragdoll or candidates
-    return max(pool, key=os.path.getmtime)
+    for tag in ("gaze", "ragdoll"):
+        tagged = [c for c in candidates if tag in os.path.basename(c)]
+        if tagged:
+            return max(tagged, key=os.path.getmtime)
+    return max(candidates, key=os.path.getmtime)
 
 
 def square_crop(image):
